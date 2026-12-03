@@ -1,0 +1,416 @@
+/* ============================================
+   متغيرات الألوان (غيّرها من هنا فقط)
+   ============================================ */
+   :root {
+    /* بني */
+    --brown-900: #3e2723;
+    --brown-800: #4e342e;
+    --brown-700: #5d4037;
+    --brown-500: #8d6e63;
+  
+    /* بيج */
+    --beige-50:  #faf6ef;
+    --beige-100: #f5efe6;
+    --beige-200: #e8dcc8;
+    --beige-300: #d7c4a3;
+  
+    /* استخدامات عامة */
+    --color-bg:        var(--beige-100);
+    --color-surface:   var(--beige-50);
+    --color-text:      var(--brown-900);
+    --color-muted:     var(--brown-500);
+    --color-primary:   var(--brown-700);
+    --color-primary-hover: var(--brown-900);
+    --color-border:    var(--beige-300);
+  
+    --header-height: 72px;
+  }
+  
+  /* ============================================
+     عام
+     ============================================ */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: "Cairo", sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+  
+  section {
+    /* عشان العنوان ما يختفيش تحت الهيدر الثابت */
+    scroll-margin-top: var(--header-height);
+  }
+  
+  /* ============================================
+     الهيدر
+     ============================================ */
+  .site-header {
+    min-height: var(--header-height);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .site-header .navbar-brand {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+  
+  .site-header .nav-link {
+    color: var(--color-text);
+    font-weight: 600;
+    border-radius: 50rem;
+    padding: 0.5rem 1.1rem;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  
+  .site-header .nav-link:hover {
+    background-color: var(--beige-200);
+  }
+  
+  .site-header .nav-link.active {
+    background-color: var(--color-primary);
+    color: var(--beige-50);
+  }
+  
+  .site-header .navbar-toggler {
+    border-color: var(--color-border);
+  }
+  
+  .site-header .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem var(--beige-300);
+  }
+  
+  /* ============================================
+     الهيرو
+     ============================================ */
+  .hero {
+    background: linear-gradient(135deg, var(--brown-800), var(--brown-700) 60%, var(--brown-500));
+    color: var(--beige-100);
+    padding: 7rem 0;
+  }
+  
+  .hero h1 {
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  
+  .hero p.lead {
+    color: var(--beige-200);
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+  
+  .btn-brand {
+    background-color: var(--beige-200);
+    color: var(--brown-900);
+    font-weight: 700;
+    border: 0;
+    padding: 0.75rem 2rem;
+    border-radius: 50rem;
+  }
+  
+  .btn-brand:hover {
+    background-color: var(--beige-50);
+    color: var(--brown-900);
+  }
+  
+  .btn-outline-brand {
+    border: 2px solid var(--beige-200);
+    color: var(--beige-100);
+    font-weight: 700;
+    padding: 0.7rem 2rem;
+    border-radius: 50rem;
+  }
+  
+  .btn-outline-brand:hover {
+    background-color: var(--beige-200);
+    color: var(--brown-900);
+  }
+  
+  /* ============================================
+     الأقسام
+     ============================================ */
+  .content-section {
+    padding: 5rem 0;
+  }
+  
+  .content-section:nth-of-type(even) {
+    background-color: var(--color-surface);
+  }
+  
+  .content-section h2 {
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  
+  .content-section p {
+    color: var(--color-muted);
+  }
+  
+  /* ============================================
+     المنيو: شبكة الكروت
+     ============================================ */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .menu-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--beige-50);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.5rem rgba(62, 39, 35, 0.15);
+  }
+  
+  .menu-card__img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: var(--beige-200);
+  }
+  
+  .menu-card__body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  
+  .menu-card__title {
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  
+  .menu-card__desc {
+    flex-grow: 1; /* يخلي السعر دايماً في آخر الكارت */
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  
+  .menu-card__price {
+    align-self: flex-start;
+    background-color: var(--color-primary);
+    color: var(--beige-50);
+    font-weight: 700;
+    padding: 0.25rem 0.9rem;
+    border-radius: 50rem;
+  }
+  
+  /* تابلت: عمودين */
+  @media (max-width: 991.98px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  /* موبايل: عمود واحد */
+  @media (max-width: 575.98px) {
+    .menu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* ============================================
+     المنيو: أزرار الفلتر
+     ============================================ */
+  .menu-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  
+  .filter-btn {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: 50rem;
+    padding: 0.4rem 1.5rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  
+  .filter-btn:hover {
+    background-color: var(--beige-200);
+  }
+  
+  .filter-btn.active {
+    background-color: var(--color-primary);
+    color: var(--beige-50);
+  }
+  
+  .filter-btn:focus-visible {
+    outline: 3px solid var(--beige-300);
+    outline-offset: 2px;
+  }
+  
+  /* لازم عشان display:flex بتاع الكارت ما يلغيش hidden */
+  .menu-card[hidden] {
+    display: none;
+  }
+  
+  /* ============================================
+     عن المحل
+     ============================================ */
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 2;
+  }
+  
+  .about-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--beige-200);
+  }
+  
+  /* ============================================
+     فورم التواصل
+     ============================================ */
+  .contact-form {
+    background-color: var(--beige-50);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 2rem;
+  }
+  
+  .contact-form .form-label {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  
+  .contact-form .form-control {
+    background-color: #fff;
+    border-color: var(--color-border);
+  }
+  
+  .contact-form .form-control:focus {
+    border-color: var(--brown-500);
+    box-shadow: 0 0 0 0.2rem rgba(141, 110, 99, 0.25);
+  }
+  
+  .btn-brand-dark {
+    background-color: var(--color-primary);
+    color: var(--beige-50);
+    font-weight: 700;
+    border: 0;
+    padding: 0.7rem 2rem;
+    border-radius: 50rem;
+  }
+  
+  .btn-brand-dark:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--beige-50);
+  }
+  
+  /* ============================================
+     الفوتر
+     ============================================ */
+  .site-footer {
+    background-color: var(--brown-900);
+    color: var(--beige-200);
+    padding: 3.5rem 0 1.5rem;
+  }
+  
+  .footer-title {
+    color: var(--beige-50);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  
+  .site-footer li {
+    margin-bottom: 0.4rem;
+  }
+  
+  .site-footer a {
+    color: var(--beige-300);
+    text-decoration: none;
+  }
+  
+  .site-footer a:hover {
+    color: var(--beige-50);
+    text-decoration: underline;
+  }
+  
+  .footer-divider {
+    border-color: var(--brown-500);
+    opacity: 0.5;
+    margin: 2rem 0 1rem;
+  }
+
+  /* ============================================
+   الأسعار
+   ============================================ */
+.price-group-title {
+    color: var(--color-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 2rem 0 1rem;
+  }
+  
+  .price-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 3rem;
+  }
+  
+  .price-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+  }
+  
+  .price-name {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  
+  .price-dots {
+    flex-grow: 1;
+    border-bottom: 2px dotted var(--beige-300);
+    transform: translateY(-4px);
+  }
+  
+  .price-value {
+    color: var(--color-primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  /* موبايل: عمود واحد */
+  @media (max-width: 767.98px) {
+    .price-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  .brand-logo {
+    height: 44px;
+    width: auto;
+  }
